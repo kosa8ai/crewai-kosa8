@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crewai-kosa8"
+version = "0.1.0"
+description = "kosa8 Cloud microVM sandboxes as CrewAI tools: shell exec, Python and files"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "kosa8" }]
+requires-python = ">=3.10,<3.14"
+keywords = ["crewai", "crewai-tools", "agents", "sandbox", "code-interpreter", "kosa8", "microvm"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "crewai>=1.0",
+    "kosa8>=0.12.0,<1",
+]
+
+[project.urls]
+Homepage = "https://kosa8.com"
+Documentation = "https://github.com/kosa8ai/crewai-kosa8#readme"
+Repository = "https://github.com/kosa8ai/crewai-kosa8"
+Issues = "https://github.com/kosa8ai/crewai-kosa8/issues"
+
+[dependency-groups]
+test = ["pytest>=8"]
+dev = ["pytest>=8", "ruff>=0.6", "twine>=5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["crewai_kosa8"]
+
+[tool.hatch.build.targets.sdist]
+include = ["crewai_kosa8", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["kosa8_live: runs against kosa8 Cloud (needs KOSA8_API_KEY)"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "RUF100"]
