@@ -16,6 +16,8 @@ Three tools, shaped like the E2B and Daytona sandbox tools in `crewai-tools`, so
 pip install crewai-kosa8
 ```
 
+No key yet? Sign up at https://app.kosa8.com/signup?utm_source=crewai-kosa8 and pick a plan (from $1 a month, see https://kosa8.com/pricing/).
+
 Set `KOSA8_API_KEY` to a kosa8 Cloud API key (create one at [app.kosa8.com](https://app.kosa8.com), or run `kosa8 login`). kosa8 Cloud needs a paid plan: pick one at [kosa8.com/pricing](https://kosa8.com/pricing/).
 
 ```bash
